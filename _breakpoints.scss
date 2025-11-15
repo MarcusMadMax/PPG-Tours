@@ -1,0 +1,33 @@
+$breakpoints: (
+  "bp1": 35em,
+  //560px
+  "bp1.5": 45em,
+  //720px
+  "bp2": 55em,
+  //880px
+  "bp2.5": 65em,
+  //1040px
+  "bp3": 95em //1520px,
+) !default;
+
+@mixin respond-to($breakpoint) {
+  // If the key exists in the map
+  @if map-has-key($breakpoints, $breakpoint) {
+    // Prints a media query based on the value
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+
+  // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+          + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
+
+@mixin respond-to-custom($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}

@@ -1,0 +1,58 @@
+footer {
+  position: absolute;
+  bottom: 0;
+  height: 96px;
+  width: 100%;
+  overflow-x: hidden;
+
+  @include respond-to("bp1.5") {
+    height: 10em;
+  }
+
+  .footer-link {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    height: 6em;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 105%;
+    border-radius: 100% 100% 0 0;
+    background-color: rgba($color: #000000, $alpha: 0.8);
+    background-image: url(./assets/img/images/Southern-alps.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+
+    @include respond-to("bp1.5") {
+      height: 10em;
+      background-position: 0 -5em;
+    }
+
+    @include respond-to("bp2.5") {
+      background-position: 0 -20em;
+    }
+
+    a {
+      position: relative;
+      display: block;
+      width: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      color: $white-color;
+      font-weight: 100;
+      font-size: 0.75em;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.25em;
+      text-align: center;
+      z-index: 100;
+      transition: all 1s;
+
+      &:hover {
+        color: $ppg-red;
+      }
+    }
+  }
+}
